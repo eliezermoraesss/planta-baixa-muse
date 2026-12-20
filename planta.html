@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Planta da Casa 66m² — Planta baixa e PDF</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+html,body{margin:0;min-height:100%;background:#111827;font-family:system-ui,-apple-system,sans-serif;color:#fff}
+header{padding:16px;text-align:center}h1{font-size:20px;margin:0}p{color:#d1d5db;font-size:13px;margin:6px 0 0}
+#bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:0 12px 14px}
+button,a.btn{font:600 14px system-ui;border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:10px 16px;background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-decoration:none}
+button:active,a.btn:active{background:#d97706}
+#wrap{display:flex;justify-content:center;padding:0 12px 24px}
+svg{background:#fff;border-radius:12px;max-width:min(96vw,560px);height:auto;box-shadow:0 12px 32px rgba(0,0,0,.4)}
+@media print{header,#bar{display:none}body{background:#fff}svg{box-shadow:none;max-width:100%}}
+</style></head><body>
+<header><h1>📐 Planta da Casa — 66 m²</h1><p>Terreno 10 m × 20 m · planta baixa gerada da mesma geometria do tour 3D</p></header>
+<div id="bar">
+<a class="btn" href="./">← Voltar ao tour 3D</a>
+<button id="bPdf">⬇ Baixar PDF</button>
+<button id="bPng">⬇ Baixar imagem (PNG)</button>
+<button id="bSvg">⬇ Baixar SVG</button>
+</div>
+<div id="wrap"></div>
+<script>
+// cômodos [x0,d0,x1,d1,nome,cor] — x: largura 0-10, d: profundidade a partir da rua 0-20 (metros)
+const R=[[3.7,0,7.95,4.65,'Garagem','#d6d3cd'],[4.75,4.65,7.95,5.55,'Entrada','#e7e2d8'],[4.75,5.55,7.95,8.35,'Sala de estar','#f3ead9'],[4.75,8.35,7.95,10.6,'Sala de jantar','#f3ead9'],
+[4.75,10.6,7.95,13.77,'Cozinha','#e2ecdf'],[4.75,13.77,5.9,15.95,'Lavanderia','#e2ecdf'],[3.85,7.25,4.75,13.05,'Hall','#eee9df'],[1.55,4.65,4.75,7.25,'Dormitório 01','#e8e4f2'],
+[1.55,7.25,3.85,8.7,'Banheiro social','#dcebf5'],[1.55,8.7,3.85,11.6,'Dormitório 02','#e8e4f2'],[1.55,11.6,3.85,13.05,'Banheiro da suíte','#dcebf5'],[1.55,13.05,4.75,15.95,'Suíte','#e8e4f2']];
+const S=52,OX=70,OY=64; // escala px/m e origem do terreno no desenho
+const X=x=>OX+x*S, Y=d=>OY+d*S;
+let g='';
+g+='<rect x="'+(OX-34)+'" y="'+(OY-46)+'" width="'+(10*S+68)+'" height="'+(20*S+92)+'" fill="#ffffff"/>';
+g+='<text x="'+(OX+5*S)+'" y="34" text-anchor="middle" font-size="21" font-weight="bold" fill="#111827">Planta da Casa — 66 m²</text>';
+g+='<text x="'+(OX+5*S)+'" y="54" text-anchor="middle" font-size="12" fill="#4b5563">Terreno 10 m × 20 m · rua na parte superior</text>';
+// terreno e rua
+g+='<rect x="'+X(0)+'" y="'+Y(0)+'" width="'+10*S+'" height="'+20*S+'" fill="#eef6e9" stroke="#374151" stroke-width="3"/>';
+g+='<rect x="'+X(0)+'" y="'+(Y(0)-26)+'" width="'+10*S+'" height="20" fill="#d1d5db"/>';
+g+='<text x="'+(X(5))+'" y="'+(Y(0)-12)+'" text-anchor="middle" font-size="11" fill="#374151">RUA</text>';
+// áreas externas pavimentadas
+for(const r of [[5.9,13.77,8.9,14.7],[7.95,5.55,8.9,13.77],[1.55,15.95,6.4,16.7],[1,4.65,1.55,16.7]])
+  g+='<rect x="'+X(r[0])+'" y="'+Y(r[1])+'" width="'+(r[2]-r[0])*S+'" height="'+(r[3]-r[1])*S+'" fill="#e5e0d5" stroke="#9ca3af" stroke-width="1"/>';
+g+='<text x="'+X(7.6)+'" y="'+Y(16.9)+'" text-anchor="middle" font-size="12" fill="#4b5563">Quintal</text>';
+// cômodos
+for(const r of R){
+  const w=(r[2]-r[0])*S,h=(r[3]-r[1])*S,cx=X((r[0]+r[2])/2),cy=Y((r[1]+r[3])/2);
+  const area=((r[2]-r[0])*(r[3]-r[1])).toFixed(1).replace('.',',');
+  g+='<rect x="'+X(r[0])+'" y="'+Y(r[1])+'" width="'+w+'" height="'+h+'" fill="'+r[5]+'" stroke="#111827" stroke-width="2.4"/>';
+  const fs=w<70?10.5:13;
+  g+='<text x="'+cx+'" y="'+(cy-2)+'" text-anchor="middle" font-size="'+fs+'" font-weight="600" fill="#111827">'+r[4]+'</text>';
+  g+='<text x="'+cx+'" y="'+(cy+15)+'" text-anchor="middle" font-size="10.5" fill="#4b5563">'+area+' m²</text>';
+}
+// portão da garagem
+g+='<line x1="'+X(3.7)+'" y1="'+Y(0)+'" x2="'+X(7.95)+'" y2="'+Y(0)+'" stroke="#92400e" stroke-width="6"/>';
+g+='<text x="'+X(5.82)+'" y="'+(Y(0)+16)+'" text-anchor="middle" font-size="10.5" fill="#92400e">portão</text>';
+// cotas
+const dy=Y(20)+30,dx=X(10)+30;
+g+='<line x1="'+X(0)+'" y1="'+dy+'" x2="'+X(10)+'" y2="'+dy+'" stroke="#374151" stroke-width="1.4"/>';
+for(const x of[0,10])g+='<line x1="'+X(x)+'" y1="'+(dy-6)+'" x2="'+X(x)+'" y2="'+(dy+6)+'" stroke="#374151" stroke-width="1.4"/>';
+g+='<text x="'+X(5)+'" y="'+(dy+20)+'" text-anchor="middle" font-size="13" fill="#111827">10,00 m</text>';
+g+='<line x1="'+dx+'" y1="'+Y(0)+'" x2="'+dx+'" y2="'+Y(20)+'" stroke="#374151" stroke-width="1.4"/>';
+for(const d of[0,20])g+='<line x1="'+(dx-6)+'" y1="'+Y(d)+'" x2="'+(dx+6)+'" y2="'+Y(d)+'" stroke="#374151" stroke-width="1.4"/>';
+g+='<text x="'+(dx+16)+'" y="'+Y(10)+'" text-anchor="middle" font-size="13" fill="#111827" transform="rotate(90 '+(dx+16)+' '+Y(10)+')">20,00 m</text>';
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(10*S+170)+' '+(20*S+150)+'" font-family="system-ui,sans-serif" role="img" aria-label="Planta baixa da casa">'+g+'</svg>';
+document.getElementById('wrap').innerHTML=svg;
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+bSvg.onclick=()=>dl(new Blob([svg],{type:'image/svg+xml'}),'planta-da-casa.svg');
+bPng.onclick=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=img.width*2;c.height=img.height*2;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);c.toBlob(b=>dl(b,'planta-da-casa.png'))};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)};
+// PDF vetorial gerado no navegador (sem binário no repositório)
+function makePdf(){
+  const esc=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\\/g,'\\\\').replace(/\(/g,'\\(').replace(/\)/g,'\\)');
+  const sc=33,ox=132,oy=748; // A4 595x842 pt; oy = topo do terreno
+  const px=x=>(ox+x*sc).toFixed(1), py=d=>(oy-d*sc).toFixed(1);
+  let c='1 1 1 rg 0 0 595 842 re f\n';
+  c+='0.07 0.09 0.15 rg BT /F1 17 Tf 297 806 Td (Planta da Casa - 66 m2) Tj ET\n';
+  c+='0.3 0.33 0.39 rg BT /F1 10 Tf 297 790 Td (Terreno 10 m x 20 m - rua na parte superior) Tj ET\n';
+  // centraliza textos do título de forma simples deslocando pela metade estimada
+  c=c.replace('297 806','196 806').replace('297 790','207 790');
+  c+='0.93 0.96 0.91 rg 0.2 0.25 0.32 RG 1.6 w '+px(0)+' '+py(20)+' '+(10*sc)+' '+(20*sc)+' re B\n';
+  for(const r of R){
+    c+='0.95 0.93 0.88 rg 0.07 0.09 0.15 RG 1.3 w '+px(r[0])+' '+py(r[3])+' '+((r[2]-r[0])*sc).toFixed(1)+' '+((r[3]-r[1])*sc).toFixed(1)+' re B\n';
+    const name=esc(r[4]),area=((r[2]-r[0])*(r[3]-r[1])).toFixed(1)+' m2';
+    const cx=ox+(r[0]+r[2])/2*sc,cy=oy-(r[1]+r[3])/2*sc;
+    c+='0.07 0.09 0.15 rg BT /F1 8 Tf '+(cx-name.length*2.2).toFixed(1)+' '+(cy+3).toFixed(1)+' Td ('+name+') Tj ET\n';
+    c+='0.3 0.33 0.39 rg BT /F1 7 Tf '+(cx-area.length*1.9).toFixed(1)+' '+(cy-8).toFixed(1)+' Td ('+area+') Tj ET\n';
+  }
+  c+='0.57 0.25 0.05 RG 3 w '+px(3.7)+' '+py(0)+' m '+px(7.95)+' '+py(0)+' l S\n';
+  c+='0.07 0.09 0.15 rg BT /F1 9 Tf 272 62 Td (10,00 m) Tj ET\n';
+  c+='BT /F1 9 Tf 486 418 Td (20,00 m) Tj ET\n';
+  const objs=[
+   '<< /Type /Catalog /Pages 2 0 R >>',
+   '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+   '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',
+   '<< /Length '+c.length+' >>\nstream\n'+c+'endstream',
+   '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>'];
+  let pdf='%PDF-1.4\n',off=[];
+  objs.forEach((o,i)=>{off.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});
+  const xref=pdf.length;
+  pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n';
+  for(const o of off)pdf+=String(o).padStart(10,'0')+' 00000 n \n';
+  pdf+='trailer\n<< /Size '+(objs.length+1)+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF';
+  return pdf;
+}
+bPdf.onclick=()=>dl(new Blob([makePdf()],{type:'application/pdf'}),'planta-da-casa.pdf');
+</script></body></html>

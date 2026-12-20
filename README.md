@@ -1,8 +1,8 @@
-# 🏠 Casa K10 3D — versão Muse
+# 🏠 Planta da Casa 3D — versão Muse
 
-Tour 3D da planta da **Casa K10**: casa térrea de **66 m²** em terreno de **10 m × 20 m** (projeto K10 Construtora). Esta é a **versão do Muse**, criada juntando o melhor das versões Claude e Gemini do mesmo projeto — leve como a do Claude, completa como a do Gemini, em um único arquivo HTML sem Tailwind.
+Tour 3D da planta da casa: casa térrea de **66 m²** em terreno de **10 m × 20 m** (planta da construtora). Esta é a **versão do Muse**, criada juntando o melhor das versões Claude e Gemini do mesmo projeto — leve como a do Claude, completa como a do Gemini, em um único arquivo HTML sem Tailwind.
 
-🌐 **Site publicado:** https://casa-k10-3d-muse.vercel.app
+🌐 **Site publicado:** https://casa-planta-3d-muse.vercel.app
 
 ## A planta
 
@@ -24,6 +24,11 @@ Garagem, entrada, sala de estar, sala de jantar, cozinha com península, lavande
 - 📱 **D-pad na tela** para andar no celular
 - Interface em painéis de vidro (glassmorphism) com cabeçalho do projeto
 
+## Planta baixa, PDF e STEP
+
+- **📐 Planta / PDF** (botão no tour): abre `planta.html`, página com a planta baixa 2D desenhada da mesma geometria do 3D (cômodos, áreas e cotas do terreno 10 m × 20 m), com botões para baixar **PDF** vetorial A4, **imagem PNG** e **SVG** — tudo gerado no navegador, sem arquivo binário no repositório.
+- **⬇ Baixar STEP** (botão no tour): converte todo o projeto para **STEP AP214** e baixa o arquivo `planta-da-casa.step`, gerado no navegador a partir dos sólidos da cena (paredes, laje, piso do terreno, móveis e carro como blocos com posição e dimensões reais em metros), para abrir em CAD como FreeCAD ou SolidWorks. Cilindros viram blocos equivalentes.
+
 ## Controles
 
 | Ação | Desktop | Celular |
@@ -33,6 +38,7 @@ Garagem, entrada, sala de estar, sala de jantar, cozinha com península, lavande
 | Altura da câmera | `Q` / `E` | — |
 | Vista aérea | Botão 🛸 + arrastar/scroll | Botão 🛸 + arrastar |
 | Teto / Dia-noite | Botões 🏠 e ☀️/🌙 | Idem |
+| Planta / PDF / STEP | Botões 📐 e ⬇ na barra inferior | Idem |
 
 ## Como rodar localmente
 
@@ -51,5 +57,5 @@ python3 -m http.server 8000   # depois http://localhost:8000
 
 ## Outras versões do mesmo projeto
 
-- **Versão Claude** (leve e direta): https://casa-k10-3d-claude.vercel.app · repo `planta-baixa-claude`
-- **Versão Gemini** (completa, Tailwind + OrbitControls): https://casa-k10-3d-gemini.vercel.app · repo `planta-baixa-gemini`
+- **Versão Claude** (leve e direta): https://casa-planta-3d-claude.vercel.app · repo `planta-baixa-claude`
+- **Versão Gemini** (completa, Tailwind + OrbitControls): https://casa-planta-3d-gemini.vercel.app · repo `planta-baixa-gemini`

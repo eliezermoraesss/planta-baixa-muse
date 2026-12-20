@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<title>Casa K10 3D — versão Muse</title>
-<meta name="claude:search" content="Tour 3D da Casa K10 (66 m², terreno 10x20) — versão Muse, juntando o melhor das versões Claude e Gemini: caminhar em primeira pessoa com colisão, vista aérea, teto liga/desliga, modo dia/noite, teleporte para 12 ambientes, cômodos mobiliados e controles mobile.">
+<title>Planta da Casa 3D — versão Muse</title>
+<meta name="claude:search" content="Tour 3D da planta da casa (66 m², terreno 10x20) — versão Muse, juntando o melhor das versões Claude e Gemini: caminhar em primeira pessoa com colisão, vista aérea, teto liga/desliga, modo dia/noite, teleporte para 12 ambientes, cômodos mobiliados e controles mobile.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#9fd0f0;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
@@ -22,21 +22,21 @@ button:active,button.on{background:#d97706;border-color:#f59e0b}
 #dpad button{padding:12px 0;font-size:16px;border-radius:12px}
 @media(pointer:coarse){#dpad{display:grid}}
 </style></head><body>
-<div id="head" class="glass"><h1><i></i>Casa K10 66m² — Tour 3D</h1><p>Versão Muse · Terreno 10m × 20m · Escala 1:1</p></div>
+<div id="head" class="glass"><h1><i></i>Planta da Casa 66m² — Tour 3D</h1><p>Versão Muse · Terreno 10m × 20m · Escala 1:1</p></div>
 <div id="top"></div><div id="hint" class="glass">Dedo na metade esquerda da tela: andar · metade direita: olhar. No PC: WASD + arrastar o mouse · Q/E altura · Shift correr.</div>
 <div id="hud" class="glass"></div>
 <div id="dpad" class="glass"><span></span><button data-k="KeyW">↑</button><span></span><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
-<div id="bar"><button id="b1">🛸 Vista aérea</button><button id="b2">🏠 Teto: ligado</button><button id="b3">☀️ Dia</button></div>
+<div id="bar"><button id="b1">🛸 Vista aérea</button><button id="b2">🏠 Teto: ligado</button><button id="b3">☀️ Dia</button><button onclick="location.href='planta.html'">📐 Planta / PDF</button><button id="b4">⬇ Baixar STEP</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,H=2.7,sc=new T.Scene();sc.background=new T.Color(0x9fd0f0);
 const ren=new T.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(ren.domElement);
 const cam=new T.PerspectiveCamera(70,1,.05,200),ceil=new T.Group();sc.add(ceil);
 const hemi=new T.HemisphereLight(0xffffff,0x778866,.95);sc.add(hemi);const dl=new T.DirectionalLight(0xffffff,.6);dl.position.set(5,20,-5);sc.add(dl);const fixMats=[],roomLights=[];let night=false;
-const col=[];const EX=0xd2c9ba,IN=0xeee9df,Wd=0xc9a06a,Dk=0x5a3d27,Wh=0xf5f2ec,Bk=0x1c1c1c,Gl=0x9fd6ee;let WC=IN;
+const col=[],SOLIDS=[];const EX=0xd2c9ba,IN=0xeee9df,Wd=0xc9a06a,Dk=0x5a3d27,Wh=0xf5f2ec,Bk=0x1c1c1c,Gl=0x9fd6ee;let WC=IN;
 // x = largura (0-10), d = profundidade a partir da rua (0-20)
-function box(w,h,d,x,z,c,y0=0,g=sc,o=1){const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o}));m.position.set(x,y0+h/2,-z);g.add(m);return m}
-function cyl(r,h,x,z,c,y0=0,g=sc,rt=r){const m=new T.Mesh(new T.CylinderGeometry(rt,r,h,16),new T.MeshLambertMaterial({color:c}));m.position.set(x,y0+h/2,-z);g.add(m);return m}
+function box(w,h,d,x,z,c,y0=0,g=sc,o=1){if(w>=.015&&h>=.015&&d>=.015&&w<=15&&d<=21&&y0>=0)SOLIDS.push({w,h,d,x,z,y0});const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshLambertMaterial({color:c,transparent:o<1,opacity:o}));m.position.set(x,y0+h/2,-z);g.add(m);return m}
+function cyl(r,h,x,z,c,y0=0,g=sc,rt=r){if(h>=.015&&y0>=0)SOLIDS.push({w:2*r,h,d:2*r,x,z,y0});const m=new T.Mesh(new T.CylinderGeometry(rt,r,h,16),new T.MeshLambertMaterial({color:c}));m.position.set(x,y0+h/2,-z);g.add(m);return m}
 function F(w,h,d,x,z,c,y0=0){box(w,h,d,x,z,c,y0);if(h>.45&&!y0)col.push([x-w/2,z-d/2,x+w/2,z+d/2])}
 // helper local: dir 'x+','x-','d+','d-' = sentido do eixo "a" (da cabeceira/encosto para frente); b = lateral
 function mk(dir,cx,cd){const X=dir[0]=='x',sg=dir[1]=='+'?1:-1;return(la,h,lb,a,b,c,y0=0,s=0,o=1)=>{const w=X?la:lb,dd=X?lb:la,x=X?cx+sg*a:cx-sg*b,d=X?cd+sg*b:cd+sg*a;box(w,h,dd,x,d,c,y0,sc,o);if(s)col.push([x-w/2,d-dd/2,x+w/2,d+dd/2])}}
@@ -168,4 +168,62 @@ const clock=new T.Clock();
  }else{ad=cl(ad-f*15*dt,6,45);ay-=s*dt;hud.textContent='Vista aérea · arraste para girar, joystick para zoom';
   cam.position.set(5+ad*Math.sin(ay)*Math.cos(ap),ad*Math.sin(ap),-9+ad*Math.cos(ay)*Math.cos(ap));cam.lookAt(5,0,-9)}
  ren.render(sc,cam)})();
+// ===== exportação STEP (AP214) gerada no navegador =====
+function gerarStep(solids){
+  const E=[];let id=0;const add=s=>{E.push('#'+(++id)+'='+s+';');return id};
+  const f=n=>(Math.round(n*1e6)/1e6).toFixed(6);
+  const pt=(x,y,z)=>add('CARTESIAN_POINT(\'\',('+f(x)+','+f(y)+','+f(z)+'))');
+  const dir=(x,y,z)=>add('DIRECTION(\'\',('+f(x)+','+f(y)+','+f(z)+'))');
+  const ctx=add('APPLICATION_CONTEXT(\'mechanical design\')');
+  add('APPLICATION_PROTOCOL_DEFINITION(\'international standard\',\'automotive_design\',2000,#'+ctx+')');
+  const prod=add('PRODUCT(\'Planta da Casa 66m2\',\'Planta da Casa 66m2\',\'Tour 3D exportado para STEP\',(#'+ctx+'))');
+  const form=add('PRODUCT_FORMATION(\'\',\'\',#'+prod+')');
+  const len=add('SI_UNIT($,.METRE.)');
+  const ang=add('SI_UNIT($,.RADIAN.)');
+  const sol=add('SI_UNIT($,.STERADIAN.)');
+  const unc=add('UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.001),#'+len+',\'distance_accuracy_value\',\'\')');
+  const gctx=add('GLOBAL_UNIT_ASSIGNED_CONTEXT((#'+len+',#'+ang+',#'+sol+'),#'+ctx+')');
+  // contexto global precisa da incerteza: reescreve a entidade
+  E[gctx-1]='#'+gctx+'=GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#'+unc+'),(#'+len+',#'+ang+',#'+sol+'),#'+ctx+');';
+  const origin=pt(0,0,0),dz=dir(0,0,1),dx=dir(1,0,0);
+  const axis=add('AXIS2_PLACEMENT_3D(\'\',#'+origin+',#'+dz+',#'+dx+')');
+  const solidIds=[];
+  for(const s of solids){
+    const x0=s.x-s.w/2,x1=s.x+s.w/2,y0=s.z-s.d/2,y1=s.z+s.d/2,z0=s.y0,z1=s.y0+s.h;
+    const C=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];
+    const vp=C.map(c=>add('VERTEX_POINT(\'\',#'+pt(c[0],c[1],c[2])+')'));
+    const edges={};
+    const edge=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;
+      if(!edges[k]){const A=C[Math.min(a,b)],B=C[Math.max(a,b)];
+        const vx=B[0]-A[0],vy=B[1]-A[1],vz=B[2]-A[2],L=Math.hypot(vx,vy,vz)||1;
+        const line=add('LINE(\'\',#'+pt(A[0],A[1],A[2])+',#'+add('VECTOR(\'\',#'+dir(vx/L,vy/L,vz/L)+','+f(L)+')')+')');
+        edges[k]=add('EDGE_CURVE(\'\',#'+vp[Math.min(a,b)]+',#'+vp[Math.max(a,b)]+',#'+line+',.T.)')}
+      return add('ORIENTED_EDGE(\'\',*,*,#'+edges[k]+','+(a<b?'.T.':'.F.')+')')};
+    const FACES=[[[0,3,2,1],[0,0,-1]],[[4,5,6,7],[0,0,1]],[[0,1,5,4],[0,-1,0]],[[2,3,7,6],[0,1,0]],[[0,3,7,4],[-1,0,0]],[[1,2,6,5],[1,0,0]]];
+    const faceIds=[];
+    for(const [loop,n] of FACES){
+      const oe=loop.map((a,i)=>edge(a,loop[(i+1)%4]));
+      const el=add('EDGE_LOOP(\'\',('+oe.map(e=>'#'+e).join(',')+'))');
+      const bound=add('FACE_OUTER_BOUND(\'\',#'+el+',.T.)');
+      const A=C[loop[0]],B=C[loop[1]];
+      const rx=B[0]-A[0],ry=B[1]-A[1],rz=B[2]-A[2],L=Math.hypot(rx,ry,rz)||1;
+      const pl=add('PLANE(\'\',#'+add('AXIS2_PLACEMENT_3D(\'\',#'+pt(A[0],A[1],A[2])+',#'+dir(n[0],n[1],n[2])+',#'+dir(rx/L,ry/L,rz/L)+')')+')');
+      faceIds.push(add('ADVANCED_FACE(\'\',(#'+bound+'),#'+pl+',.T.)'));
+    }
+    const shell=add('CLOSED_SHELL(\'\',('+faceIds.map(e=>'#'+e).join(',')+'))');
+    solidIds.push(add('MANIFOLD_SOLID_BREP(\'SOLID_'+(solidIds.length+1)+'\',#'+shell+')'));
+  }
+  const rep=add('ADVANCED_BREP_SHAPE_REPRESENTATION(\'\',('+solidIds.map(e=>'#'+e).join(',')+',#'+axis+'),#'+gctx+')');
+  add('SHAPE_DEFINITION_REPRESENTATION(#'+add('PROPERTY_DEFINITION(\'shape\',\'\',#'+form+')')+',#'+rep+')');
+  const now=new Date().toISOString().slice(0,19);
+  return 'ISO-10303-21;\nHEADER;\nFILE_DESCRIPTION((\'Planta da Casa 66m2 - solidos do tour 3D\'),\'2;1\');\n'+
+   'FILE_NAME(\'planta-da-casa.step\',\''+now+'\',(\'Muse\'),(\'\'),\'\',\'\',\'\');\n'+
+   'FILE_SCHEMA((\'AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }\'));\nENDSEC;\nDATA;\n'+
+   E.join('\n')+'\nENDSEC;\nEND-ISO-10303-21;\n';
+}
+document.getElementById('b4').onclick=()=>{
+  const solids=[{w:10,h:.1,d:20,x:5,z:10,y0:-.1}].concat(SOLIDS);
+  const blob=new Blob([gerarStep(solids)],{type:'application/step'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='planta-da-casa.step';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
 </script></body></html>
