@@ -64,6 +64,8 @@ Botão **🖼️ Galeria** no tour abre a galeria de imagens foto-realistas de d
 
 | Imagem | Ambiente |
 |---|---|
-| [`galeria/sala-estar-01.jpg`](galeria/sala-estar-01.jpg) | Sala de estar, jantar e cozinha integradas — sofá cinza com almofadas coloridas, painel ripado com TV, mesa de jantar de madeira, cozinha com armários claros e bancada preta |
+| [ `galeria/sala-estar-01.jpg.b64`](galeria/sala-estar-01.jpg.b64) | Sala de estar, jantar e cozinha integradas — sofá cinza com almofadas coloridas, painel ripado com TV, mesa de jantar de madeira, cozinha com armários claros e bancada preta |
 
 Para adicionar novas imagens: salve o arquivo em `galeria/` e acrescente um item ao array `GALERIA` no `index.html` (`src`, `titulo`, `legenda`).
+
+> Nota técnica: a imagem está no repo como texto base64 (`.jpg.b64`), decodificado pela galeria no navegador, porque a integração de publicação não envia arquivos binários sem corrompê-los.

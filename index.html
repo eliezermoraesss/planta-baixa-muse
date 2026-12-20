@@ -212,12 +212,15 @@ for(const b of document.querySelectorAll('#dpad button')){const k=b.dataset.k;
 
 // ===== galeria de imagens geradas por IA =====
 const GALERIA=[
- {src:'galeria/sala-estar-01.jpg',titulo:'Sala de estar, jantar e cozinha integradas',legenda:'Sofá cinza com almofadas coloridas, painel ripado com TV, mesa de jantar de madeira e cozinha com armários claros e bancada preta — inspiração para o ambiente social da Casa K10.'}
+ {src:'galeria/sala-estar-01.jpg.b64',titulo:'Sala de estar, jantar e cozinha integradas',legenda:'Sofá cinza com almofadas coloridas, painel ripado com TV, mesa de jantar de madeira e cozinha com armários claros e bancada preta — inspiração para o ambiente social da Casa K10.'}
 ];
 const gal=document.getElementById('gal'),galGrid=document.getElementById('galGrid'),galBig=document.getElementById('galBig');
 for(const g of GALERIA){const f=document.createElement('figure');
- f.innerHTML='<img src="'+g.src+'" alt="'+g.titulo+'" loading="lazy"><figcaption><b>'+g.titulo+'</b>'+g.legenda+'<br><span class="cred">Imagem gerada por IA (Muse) para inspiração</span></figcaption>';
- f.querySelector('img').onclick=()=>{galBig.querySelector('img').src=g.src;galBig.classList.add('open')};galGrid.appendChild(f)}
+ f.innerHTML='<img alt="'+g.titulo+'" loading="lazy"><figcaption><b>'+g.titulo+'</b>'+g.legenda+'<br><span class="cred">Imagem gerada por IA (Muse) para inspiração</span></figcaption>';
+ const im=f.querySelector('img');
+ if(g.src.endsWith('.b64'))fetch(g.src).then(r=>r.text()).then(t=>{im.src='data:image/jpeg;base64,'+t.replace(/\s/g,'')});
+ else im.src=g.src;
+ im.onclick=()=>{galBig.querySelector('img').src=im.src;galBig.classList.add('open')};galGrid.appendChild(f)}
 document.getElementById('b4').onclick=()=>gal.classList.add('open');
 document.getElementById('galX').onclick=()=>gal.classList.remove('open');
 galBig.onclick=()=>galBig.classList.remove('open');
