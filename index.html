@@ -21,12 +21,27 @@ button:active,button.on{background:#d97706;border-color:#f59e0b}
 #dpad{position:fixed;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 118px);z-index:6;display:none;grid-template-columns:repeat(3,44px);gap:5px;padding:8px}
 #dpad button{padding:12px 0;font-size:16px;border-radius:12px}
 @media(pointer:coarse){#dpad{display:grid}}
+#gal{position:fixed;inset:0;z-index:20;background:rgba(10,14,22,.92);backdrop-filter:blur(8px);overflow-y:auto;touch-action:pan-y;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 32px;display:none;color:#fff}
+#gal.open{display:block}
+#gal h2{margin:0 0 4px;font-size:20px}
+#gal .sub{color:#cbd5e1;font-size:13px;margin:0 0 16px}
+#gal .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;max-width:1100px;margin:0 auto}
+#gal figure{margin:0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;overflow:hidden}
+#gal img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in}
+#gal figcaption{padding:10px 12px;font-size:13px;color:#e5e7eb}
+#gal figcaption b{display:block;font-size:14px;color:#fff;margin-bottom:2px}
+#gal .cred{color:#fbbf24;font-size:12px}
+#galX{position:sticky;top:0;float:right;z-index:2}
+#galBig{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;touch-action:auto}
+#galBig.open{display:flex}
+#galBig img{max-width:96vw;max-height:92vh;border-radius:10px}
 </style></head><body>
 <div id="head" class="glass"><h1><i></i>Casa K10 66m² — Tour 3D</h1><p>Versão Muse · Terreno 10m × 20m · Escala 1:1</p></div>
 <div id="top"></div><div id="hint" class="glass">Dedo na metade esquerda da tela: andar · metade direita: olhar. No PC: WASD + arrastar o mouse · Q/E altura · Shift correr.</div>
 <div id="hud" class="glass"></div>
 <div id="dpad" class="glass"><span></span><button data-k="KeyW">↑</button><span></span><button data-k="KeyA">←</button><button data-k="KeyS">↓</button><button data-k="KeyD">→</button></div>
-<div id="bar"><button id="b1">🛸 Vista aérea</button><button id="b2">🏠 Teto: ligado</button><button id="b3">☀️ Dia</button></div>
+<div id="gal"><button id="galX">✕ Fechar</button><h2>🖼️ Galeria de inspiração</h2><p class="sub">Imagens foto-realistas geradas por IA (Muse) para inspirar a decoração da Casa K10.</p><div class="grid" id="galGrid"></div></div><div id="galBig"><img alt="Imagem ampliada da galeria"></div>
+<div id="bar"><button id="b4">🖼️ Galeria</button><button id="b1">🛸 Vista aérea</button><button id="b2">🏠 Teto: ligado</button><button id="b3">☀️ Dia</button></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=THREE,H=2.7,sc=new T.Scene();sc.background=new T.Color(0x9fd0f0);
@@ -127,6 +142,48 @@ box(.02,1.5,2.1,4.82,14.9,0xc2bbb0,.9);F(.5,2.1,.6,5.05,14.2,Wh);for(const d of[
 F(.6,.85,.6,5.1,14.9,Wh);box(.02,.46,.46,5.41,14.9,0xdddddd,.2);box(.02,.34,.34,5.42,14.9,0x4a5560,.26);
 F(.55,.85,.62,5.07,15.6,Wh);box(.58,.04,.66,5.07,15.6,Bk,.85);box(.3,.015,.4,5.07,15.6,0xc9cdd1,.89);cyl(.012,.25,4.95,15.6,0xd0d0d0,.89);box(.22,.03,1.35,4.93,15.22,Wd,1.45);
 
+
+// ===== detalhes de decoração (móveis enriquecidos) =====
+const sph=(r,x,z,c,y)=>{const m=new T.Mesh(new T.SphereGeometry(r,14,10),new T.MeshLambertMaterial({color:c}));m.position.set(x,y,-z);sc.add(m);return m};
+const shade=(x,z,y,r=.16)=>{cyl(.008,2.68-y,x,z,Bk,y);fixMats.push(cyl(r,.18,x,z,0xfff1c9,y-.18,sc,r*.55).material)};
+const frame=(x,z,w,h,c,vert)=>{box(vert?.03:w,h,vert?w:.03,x,z,Dk,1.35);box(vert?.035:w-.08,h-.08,vert?w-.08:.035,x,z,c,1.39)};
+const books=(x,z,y)=>{for(let i=0;i<3;i++)box(.16,.03,.22,x,z,[0xb5523c,0x3c6e8f,0xd9a441][i],y+i*.032)};
+const curtain=(x,z,w,vert)=>{for(const s of[-1,1])box(vert?.06:w*.16,2.2,vert?w*.16:.06,vert?x:x+s*w*.44,vert?z+s*w*.44:z,0xf3ead9,.05)};
+// sala: manta e almofadas coloridas, livros e vaso na mesa de centro, luminária de piso, quadros, cortina
+{const p=mk('x-',7.89,7);p(.7,.05,.5,.45,-.78,0xd9c7a7,.55);p(.12,.34,.4,.32,-.35,0xc96f3b,.6);p(.12,.34,.4,.32,.35,0x5f7d5a,.6);p(.12,.34,.4,.32,0,0xd9a441,.6)}
+books(6.35,6.75,.44);cyl(.05,.16,6.35,7.3,0xe9e2d3,.44);sph(.09,6.35,7.3,0x4f9a40,.68);
+cyl(.14,.03,7.55,8.05,Bk);cyl(.015,1.5,7.55,8.05,Bk,.03);fixMats.push(cyl(.17,.24,7.55,8.05,0xfff1c9,1.42,sc,.13).material);
+frame(7.88,6.15,.55,.75,0xd9a441,1);frame(7.88,7.85,.55,.75,0x7c8a9a,1);curtain(7.05,5.62,1.1,0);
+// jantar: pendente sobre a mesa, centro de mesa com flores, aparador com quadro
+shade(6.4,9.45,1.95,.22);cyl(.07,.18,6.4,9.45,0xe9e2d3,.77);sph(.13,6.4,9.45,0xe8b4c8,1.05);sph(.09,6.28,9.36,0x4f9a40,.98);sph(.09,6.52,9.54,0xffffff,1);
+F(.35,.8,1.2,5.05,9.45,Wd);books(5.05,9.15,.8);plant(5.05,9.8,.6);frame(4.82,9.45,.9,.65,0xc96f3b,1);box(1.9,.02,2.3,6.4,9.45,0xcabfa8,.03);
+// cozinha: forno, micro-ondas, fruteira, utensílios, tapete, pendentes da península
+box(.02,.55,.55,7.29,13.2,0x222222,.15);box(.015,.4,.45,7.28,13.2,0x3a4a55,.22);box(.02,.03,.5,7.28,13.2,0xbbbbbb,.72);
+box(.3,.32,.5,5.02,12.35,0x2a2a2a,1.52);box(.02,.22,.3,5.18,12.3,0x111111,1.57);
+cyl(.16,.05,6.9,11.7,Dk,.9);for(const [x,z,c] of[[6.82,11.62,0xe07b2a],[6.98,11.66,0xd63c2a],[6.9,11.8,0xf2c230],[6.9,11.7,0xe07b2a]])sph(.045,x,z,c,.98);
+for(let i=0;i<3;i++)cyl(.035,.22,7.78,11.55+i*.12,0xcccccc,.92);box(1.6,.02,.6,6.55,12.6,0x9a6a4a,.03);
+shade(6.7,11.7,2.0,.13);shade(7.1,11.7,2.0,.13);
+// dormitórios: quadros, cortinas, livros, luminária, espelho e poltrona na suíte
+frame(3,4.74,1,.6,0x7c8a9a,0);curtain(1.62,5.2,.8,1);books(2.05,4.9,.5);books(3.95,4.9,.5);
+frame(1.62,9.5,.8,.6,0xd9a441,1);curtain(1.62,10.2,1,1);box(1.4,.02,1.8,2.7,10.1,0xb3a58f,.03);
+cyl(.05,.3,3.45,8.75,Bk,.78);box(.4,.02,.3,3.3,9.15,0x33363b,.78);
+frame(1.62,14.52,1,.6,0xc96f3b,1);curtain(1.62,14.9,1,1);books(1.8,13.45,.5);books(1.8,15.6,.5);
+box(.03,1.7,.6,4.7,13.35,0x9fb0ba,.25);box(.04,1.78,.68,4.71,13.35,Dk,.21);
+{const p=mk('x-',4.55,13.42);p(.62,.38,.62,.31,0,0x9a7b5a,0,1);p(.18,.5,.62,.09,0,0x9a7b5a,.38);p(.62,.24,.14,.31,-.31,0x9a7b5a,.38);p(.62,.24,.14,.31,.31,0x9a7b5a,.38);p(.1,.3,.36,.26,0,0xd9c7a7,.52)}
+// banheiros: toalhas, tapete, nicho com frascos, plantinha
+function bathDec(d0,d1,wd,s){box(.5,.02,.35,2.75,(d0+d1)/2,0xd9c7a7,.035);box(.03,.55,.3,3.8,wd+s*.55,0x7c8a9a,.95);box(.03,.45,.24,3.8,wd+s*.9,0xffffff,1.02);
+ for(let i=0;i<3;i++)cyl(.03,.16,1.78,d0+.25+i*.14,[0xd9a441,0x5f7d5a,0xeeeeee][i],1.25);box(.16,.02,.5,1.78,d0+.39,Wh,1.23);plant(3.62,wd+s*.62,.45)}
+bathDec(7.3,8.65,8.7,-1);bathDec(11.65,13,11.6,1);
+// hall e entrada: tapete, quadros, aparador estreito, planta
+box(.7,.02,4.6,4.3,10.2,0xa89880,.03);frame(3.92,8.6,.6,.8,0x5f7d5a,1);frame(3.92,11.8,.6,.8,0xd9a441,1);
+F(.3,.85,.9,7.72,5.05,Wd);books(7.72,4.85,.85);plant(5.15,5.15,.9);box(1.4,.02,.7,6.3,5.1,0xb3a58f,.03);
+// garagem e quintal: prateleira com caixas, bicicleta simples, cadeiras e vasos no quintal
+for(let i=0;i<3;i++)box(.4,.04,1.6,7.7,1.2,0x888888,.5+i*.55);for(let i=0;i<4;i++)box(.34,.3,.34,7.7,.85+(i%2)*.7,[0xb5523c,0x3c6e8f,0xd9a441,0x5f7d5a][i],.55+Math.floor(i/2)*.55);
+col.push([7.45,.35,7.95,2.05]);
+for(const z of[3.6,4.35]){const m=new T.Mesh(new T.TorusGeometry(.3,.025,8,24),new T.MeshLambertMaterial({color:Bk}));m.position.set(7.65,.3,-z);m.rotation.y=Math.PI/2;sc.add(m)}
+box(.04,.04,.8,7.65,3.97,0xc0392b,.62);box(.3,.05,.05,7.65,3.62,Bk,.92);
+for(const x of[6.6,7.6]){F(.5,.45,.5,x,14.25,0x8a6a4a);box(.5,.5,.06,x,14.02,0x8a6a4a,.45)}box(.7,.04,.7,7.1,14.45,Wd,.55);cyl(.04,.55,7.1,14.45,Dk);plant(8.5,14.4,1.3);plant(6.2,14.5,1);
+
 // ===== controles =====
 let mode='w',ceilOn=true,yaw=0,pitch=0,px=7.2,pz=3.5,ay=.6,ap=.9,ad=24,eye=1.6,anim=null;const joy={x:0,y:0},keys={},cl=(v,a,b)=>Math.max(a,Math.min(b,v));
 const hit=(x,z)=>col.some(r=>x>r[0]-.22&&x<r[2]+.22&&z>r[1]-.22&&z<r[3]+.22);
@@ -152,6 +209,20 @@ for(const b of document.querySelectorAll('#dpad button')){const k=b.dataset.k;
  const on=e=>{e.preventDefault();keys[k]=1},off=e=>{e.preventDefault();keys[k]=0};
  b.addEventListener('touchstart',on,{passive:false});b.addEventListener('touchend',off);b.addEventListener('touchcancel',off);
  b.addEventListener('mousedown',on);b.addEventListener('mouseup',off);b.addEventListener('mouseleave',off)}
+
+// ===== galeria de imagens geradas por IA =====
+const GALERIA=[
+ {src:'galeria/sala-estar-01.jpg',titulo:'Sala de estar, jantar e cozinha integradas',legenda:'Sofá cinza com almofadas coloridas, painel ripado com TV, mesa de jantar de madeira e cozinha com armários claros e bancada preta — inspiração para o ambiente social da Casa K10.'}
+];
+const gal=document.getElementById('gal'),galGrid=document.getElementById('galGrid'),galBig=document.getElementById('galBig');
+for(const g of GALERIA){const f=document.createElement('figure');
+ f.innerHTML='<img src="'+g.src+'" alt="'+g.titulo+'" loading="lazy"><figcaption><b>'+g.titulo+'</b>'+g.legenda+'<br><span class="cred">Imagem gerada por IA (Muse) para inspiração</span></figcaption>';
+ f.querySelector('img').onclick=()=>{galBig.querySelector('img').src=g.src;galBig.classList.add('open')};galGrid.appendChild(f)}
+document.getElementById('b4').onclick=()=>gal.classList.add('open');
+document.getElementById('galX').onclick=()=>gal.classList.remove('open');
+galBig.onclick=()=>galBig.classList.remove('open');
+addEventListener('keydown',e=>{if(e.key=='Escape'){gal.classList.remove('open');galBig.classList.remove('open')}});
+
 setTimeout(()=>hint.style.opacity=0,7000);
 function resize(){ren.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
 const clock=new T.Clock();

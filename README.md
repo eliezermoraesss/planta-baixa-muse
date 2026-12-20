@@ -53,3 +53,17 @@ python3 -m http.server 8000   # depois http://localhost:8000
 
 - **Versão Claude** (leve e direta): https://casa-k10-3d-claude.vercel.app · repo `planta-baixa-claude`
 - **Versão Gemini** (completa, Tailwind + OrbitControls): https://casa-k10-3d-gemini.vercel.app · repo `planta-baixa-gemini`
+
+## 🛋️ Móveis detalhados
+
+Decoração enriquecida em todos os ambientes: sofá com manta e almofadas coloridas, mesa de centro com livros e vaso, luminária de piso, quadros e cortinas; jantar com pendente, centro de mesa com flores e aparador; cozinha com forno, micro-ondas, fruteira, utensílios e pendentes sobre a península; dormitórios com quadros, cortinas, livros e tapetes; suíte com espelho e poltrona; banheiros com toalhas, tapete e nicho com frascos; hall com tapete e quadros; garagem com prateleira e bicicleta; quintal com cadeiras, mesa e vasos.
+
+## 🖼️ Galeria de inspiração (imagens geradas por IA)
+
+Botão **🖼️ Galeria** no tour abre a galeria de imagens foto-realistas de design de interiores geradas pela IA Muse para inspirar a decoração da casa. Clique numa imagem para ampliar; `Esc` ou ✕ fecha.
+
+| Imagem | Ambiente |
+|---|---|
+| [`galeria/sala-estar-01.jpg`](galeria/sala-estar-01.jpg) | Sala de estar, jantar e cozinha integradas — sofá cinza com almofadas coloridas, painel ripado com TV, mesa de jantar de madeira, cozinha com armários claros e bancada preta |
+
+Para adicionar novas imagens: salve o arquivo em `galeria/` e acrescente um item ao array `GALERIA` no `index.html` (`src`, `titulo`, `legenda`).
